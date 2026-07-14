@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="1.304" timestamp="2026-07-14T12:47:07.467849" hostname="[REDACTED_USER]"><testcase classname="tests.api.test_readonly_flow_consistency" name="test_diy_form_code_api_has_strict_contract" time="0.024" /><testcase classname="tests.api.test_readonly_flow_consistency" name="test_api_codes_are_backed_by_effective_database_configs" time="1.101"><failure message="AssertionError: API exposed DIY form codes without an effective, non-deleted t_bpmn_conf record: ['BXSP_WMA', 'DSFZH_WMA', 'LEAVE_WMA', 'PURCHASE_WMA', 'UCARREFUEl_WMA']&#10;assert not ['BXSP_WMA', 'DSFZH_WMA', 'LEAVE_WMA', 'PURCHASE_WMA', 'UCARREFUEl_WMA']">api_snapshot = {'request': {'method': 'GET', 'url': 'http://127.0.0.1:7001/bpmnBusiness/getDIYFormCodeList'}, 'response': {'body': {'...y': False, 'requestId': '[REDACTED_REQUEST_ID]', ...}, 'contentType': 'application/json;charset=UTF-8', 'status': 200}}
+db_snapshot = {'capturedAt': '2026-07-14T12:47:08.568841500+08:00', 'configs': [{'bpmn_code': 'QJSPLC', 'effective_status': 0, 'form...ode': 'LEAVEAPPR', 'node_count': 13, 'personnel_employee_count': 1, 'personnel_rule_count': 1}], 'readOnly': True, ...}
+
+    @pytest.mark.api
+    @pytest.mark.db
+    def test_api_codes_are_backed_by_effective_database_configs(
+        api_snapshot: dict, db_snapshot: dict
+    ) -&gt; None:
+        api_codes = {item["key"] for item in api_snapshot["response"]["body"]["data"]}
+        effective_db_codes = {
+            item["form_code"]
+            for item in db_snapshot["configs"]
+            if item["effective_status"] == 1 and item["is_del"] == 0
+        }
+        missing = sorted(api_codes - effective_db_codes)
+&gt;       assert not missing, (
+            "API exposed DIY form codes without an effective, non-deleted t_bpmn_conf "
+            f"record: {missing}"
+        )
+E       AssertionError: API exposed DIY form codes without an effective, non-deleted t_bpmn_conf record: ['BXSP_WMA', 'DSFZH_WMA', 'LEAVE_WMA', 'PURCHASE_WMA', 'UCARREFUEl_WMA']
+E       assert not ['BXSP_WMA', 'DSFZH_WMA', 'LEAVE_WMA', 'PURCHASE_WMA', 'UCARREFUEl_WMA']
+
+tests\api\test_readonly_flow_consistency.py:44: AssertionError</failure></testcase><testcase classname="tests.db.test_database_snapshot" name="test_required_workflow_schema_and_read_only_probe" time="0.000" /><testcase classname="tests.db.test_database_snapshot" name="test_leaveappr_has_effective_config_and_personnel_graph" time="0.000" /><testcase classname="tests.logs.test_historical_exception_evidence" name="test_historical_activiti_xml_exception_maps_to_baseline_source" time="0.005" /></testsuite></testsuites>

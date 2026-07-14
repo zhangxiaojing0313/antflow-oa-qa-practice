@@ -1,0 +1,24 @@
+﻿{
+    "generatedAt":  "2026-07-14T13:29:18.8882041+08:00",
+    "mode":  "SANITIZED_DERIVED_COPY",
+    "replacements":  [
+                         "personal user name",
+                         "personal home path",
+                         "test project absolute path",
+                         "request identifier",
+                         "local JAVA_HOME absolute path"
+                     ],
+    "reports":  [
+                    {
+                        "file":  "pytest-report.html",
+                        "originalSha256":  "C83007F0123A3C20E2BCDED0182E0942146FFECEAB4C1CEF503010BCC55F4243",
+                        "candidateSha256":  "EF0CC290A0DC5A45256B861F32CFA3A230C0068787936ADE569FC62DBF155BC4"
+                    },
+                    {
+                        "file":  "junit.xml",
+                        "originalSha256":  "3620A8CB25E1F97E5E054B7EFA6C0EFC444FF730341D20DC68768602E0365D14",
+                        "candidateSha256":  "A01221E1B62A85DD2420E84E89005A5653241ED843A530AAB8D2FBBC0903835E"
+                    }
+                ],
+    "manualReviewedAt":  "2026-07-14T13:50:09.3447653+08:00"
+}
